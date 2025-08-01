@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>B/S Predictor</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; font-size: 16px; }
+        .box { margin: 20px auto; width: 60%; }
+    </style>
+</head>
+<body>
+    <h1>🧠 B/S Predictor</h1>
+    <form method="POST">
+        <input type="text" name="trend" placeholder="Enter trend like BBSBSBB" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if trend %}
+        <div class="box">
+            <h2>📊 Your Trend: {{ trend }}</h2>
+            <h2>{{ prediction }}</h2>
+            <h3>💰 Suggested Bet Plan:</h3>
+            <ul>
+                {% for step in bet_plan %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>
+
